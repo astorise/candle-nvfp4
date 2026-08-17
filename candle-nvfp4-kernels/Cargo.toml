@@ -1,0 +1,21 @@
+[package]
+name = "candle-nvfp4-kernels"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+description = "CUDA kernels for NVIDIA ModelOpt NVFP4 quantized linear layers in Candle"
+repository = "https://github.com/astorise/candle-nvfp4"
+keywords = ["candle", "cuda", "quantization", "nvfp4", "machine-learning"]
+categories = ["science"]
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+candle-core = { version = "0.11", default-features = false }
+
+[build-dependencies]
+anyhow = "1"
+cudaforge = "0.1"
+
+[features]
+default = []
+cuda = ["candle-core/cuda"]
