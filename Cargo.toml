@@ -19,6 +19,8 @@ candle = { package = "candle-core", version = "0.11" }
 candle-nn = "0.11"
 float8 = { version = "0.7", features = ["num-traits", "rand_distr"] }
 candle-nvfp4-kernels = { path = "candle-nvfp4-kernels", version = "0.1", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 
 [features]
 default = []

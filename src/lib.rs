@@ -50,6 +50,8 @@
 use candle::{DType, Result, Tensor};
 use candle_nn::{Linear, Module, VarBuilder};
 
+pub mod modelopt_checkpoint;
+
 /// Number of input columns sharing one `weight_scale` byte.
 pub const BLOCK_SIZE: usize = 16;
 

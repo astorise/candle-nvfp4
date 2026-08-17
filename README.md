@@ -40,6 +40,22 @@ let layer = auto_linear(in_dim, out_dim, has_bias, var_builder, Nvfp4Config::def
 let ys = layer.forward(&xs)?;
 ```
 
+## Loading a checkpoint directory
+
+`auto_linear` wires one projection given a `VarBuilder`. `ModelOptCheckpoint`
+does the directory-level work above that — detecting a ModelOpt export,
+resolving its safetensors shard(s), and parsing `config.json` — so consumers
+stop reimplementing it per model:
+
+```rust
+use candle_nvfp4::modelopt_checkpoint::ModelOptCheckpoint;
+
+let ckpt = ModelOptCheckpoint::open("path/to/checkpoint")?;
+let cfg: MyModelConfig = ckpt.model_config()?;
+// Safety: the shard files must outlive the returned VarBuilder unmodified.
+let vb = unsafe { ckpt.var_builder(candle_core::DType::BF16, &device)? };
+```
+
 ## Features
 
 - `nvfp4-cuda` — enables the device-resident CUDA path via `candle-nvfp4-kernels`. Requires a CUDA toolchain to build.
